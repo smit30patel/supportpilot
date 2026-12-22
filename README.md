@@ -2,7 +2,7 @@
 
 An AI support agent for a (fake) outdoor store that answers from the help center, takes real actions through the company's API, follows strict safety rules, and shows a trace of every step.
 
-> **Work in progress.** Finished so far: the simulated company, Acme Outdoor Gear, and cited answers from its help center. Next: the agent that looks up orders and starts returns.
+> **Work in progress.** Finished so far: the simulated company, Acme Outdoor Gear, and the agent itself, which you can try in the terminal. Next: a full eval suite, then the web chat.
 
 ## The customer problem
 Acme's 3-person support team answers the same order and return questions all day. SupportPilot is meant to handle those end to end and hand off to a person when it should.
@@ -12,6 +12,14 @@ Acme's 3-person support team answers the same order and return questions all day
 - **Acme's internal API** (`/acme`), protected by an API key: look up an order, list a customer's orders, file a return, read the return policy.
 - **Return rules enforced in code:** 30 days from delivery, no final sale, no camp fuel or gift cards, one return per item.
 
+- **An agent that takes real actions:** it searches the help center, looks up orders, files returns and hands over to a person by opening a ticket.
+- **Safety rules enforced in code, not only in the prompt:**
+  - Orders open only for an email the customer gave, and one chat serves one customer.
+  - The return policy is checked before Acme's API is called, and Acme checks it again.
+  - Off-topic messages and attempts to change the rules never reach the agent.
+  - A reply that contains an order number, email or tracking number that no tool returned is held back.
+  - At most 6 tool calls per message.
+- **A full trace of every message:** each search, tool call, safety check and AI call is stored with its input, output, time and cost.
 - **Answers with checked citations:** questions are answered from the help center only. Code removes any citation of an article the model wasn't shown.
 - **Measured search:** for 40 questions written the way customers type, the right article is among the 4 passed to the model 95% of the time (`evals/run_retrieval.py`, free to run).
 

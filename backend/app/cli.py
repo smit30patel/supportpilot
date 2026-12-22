@@ -1,4 +1,4 @@
-"""Try SupportPilot from the terminal.
+"""Try SupportPilot from the terminal. The server must be running (docker compose up).
 
 python -m app.cli chat                          # a conversation; Ctrl-D or "exit" to leave
 python -m app.cli ask "How long do refunds take?"
@@ -6,50 +6,64 @@ python -m app.cli search "refund time"          # search only: free, no AI call
 """
 
 import argparse
+import json
 import sys
 
-from sqlalchemy.orm import Session
-
+from app.agent.agent import Agent, TurnResult
 from app.db import SessionLocal
-from app.llm.base import ChatMessage, LLMClient, LLMError
+from app.llm.base import LLMError
 from app.llm.factory import get_llm_client
-from app.services.answers import Answer, answer
+from app.models import Trace
 from app.services.retrieval import search
 
 
-def show(a: Answer) -> None:
-    print(f"\n{a.text}\n")
-    print("  Sources:", "; ".join(a.citations) or "none cited")
-    print("  Found:  ", "; ".join(f"{h.article_title} ({h.score:.2f})" for h in a.hits))
-    if a.rejected_citations:
-        print("  Removed citations that were not retrieved:", "; ".join(a.rejected_citations))
-    r = a.llm
-    print(
-        f"  {r.model}, {r.input_tokens} in / {r.output_tokens} out, "
-        f"${r.cost_usd:.5f}, {r.latency_ms / 1000:.1f} s\n"
-    )
+def _short(value: object, limit: int = 110) -> str:
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    return text if len(text) <= limit else text[: limit - 3] + "..."
 
 
-def chat(db: Session, llm: LLMClient) -> None:
-    history: list[ChatMessage] = []
+def describe(step: Trace) -> str:
+    out = step.output_json
+    if step.type == "guardrail":
+        verdict = "pass" if out["passed"] else "BLOCKED"
+        return f"check   {step.name}: {verdict} ({out['code']}) {_short(out['message'])}".rstrip()
+    if step.type == "retrieval" and "articles" in out:
+        found = "; ".join(f"{a['title']} ({a['score']:.2f})" for a in out["articles"])
+        return f"search  {_short(step.input_json.get('query', ''))!r} -> {found}"
+    if step.type == "llm":
+        what = [c["tool"] for c in out["tool_calls"]] if "tool_calls" in out else "reply"
+        return f"model   {what}, {step.tokens} tokens, ${step.cost_usd:.5f}, {step.latency_ms} ms"
+    return f"tool    {step.name} {_short(step.input_json)} -> {_short(out)}"
+
+
+def show(result: TurnResult) -> None:
+    print(f"\n{result.reply}\n")
+    for step in result.steps:
+        print(f"  {step.step_index:>3}  {describe(step)}")
+    seconds = sum(s.latency_ms for s in result.steps) / 1000
+    print(f"       total ${result.cost_usd:.5f}, {seconds:.1f} s\n")
+
+
+def chat(agent: Agent) -> None:
+    conversation_id = None
     print('Ask Acme support anything. Type "exit" to leave.\n')
     while True:
         try:
-            question = input("You: ").strip()
+            message = input("You: ").strip()
         except (EOFError, KeyboardInterrupt):
             print()
             return
-        if question.lower() in {"exit", "quit"}:
+        if message.lower() in {"exit", "quit"}:
             return
-        if not question:
+        if not message:
             continue
         try:
-            result = answer(db, llm, question, history)
+            result = agent.reply(message, conversation_id)
         except LLMError as exc:
             print(f"\n  The AI call failed: {exc}\n")
             continue
+        conversation_id = result.conversation_id
         show(result)
-        history += [ChatMessage("user", question), ChatMessage("assistant", result.text)]
 
 
 def main() -> None:
@@ -68,11 +82,11 @@ def main() -> None:
                 print(f"{hit.score:.3f}  {hit.article_title}")
             return
         try:
-            llm = get_llm_client()
+            agent = Agent(db, get_llm_client())
             if args.command == "ask":
-                show(answer(db, llm, args.question))
+                show(agent.reply(args.question))
             else:
-                chat(db, llm)
+                chat(agent)
         except LLMError as exc:
             sys.exit(f"The AI call failed: {exc}")
 

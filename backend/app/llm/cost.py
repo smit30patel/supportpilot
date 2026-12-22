@@ -11,9 +11,11 @@ from app.models import LLMCall
 
 log = logging.getLogger(__name__)
 
-# USD per 1M tokens: (input, output). Checked against provider pricing pages on 2026-12-14.
+# USD per 1M tokens: (input, output). Checked against provider pricing pages on 2026-12-22.
 PRICES_PER_MTOK: dict[str, tuple[float, float]] = {
     "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-6": (2.00, 10.00),
+    "claude-opus-5-6": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
     "gpt-6-luna": (0.10, 0.50),
@@ -33,9 +35,10 @@ def estimate_cost(model: str, input_tokens: int, output_tokens: int) -> float:
     return round((input_tokens * in_price + output_tokens * out_price) / 1_000_000, 8)
 
 
-def log_call(db: Session, result: LLMResult) -> LLMCall:
+def log_call(db: Session, result: LLMResult, conversation_id: str | None = None) -> LLMCall:
     """Persist one LLM call. The caller owns the transaction (commit)."""
     row = LLMCall(
+        conversation_id=conversation_id,
         provider=result.provider,
         model=result.model,
         input_tokens=result.input_tokens,

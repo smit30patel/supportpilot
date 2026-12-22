@@ -33,6 +33,11 @@ class Settings(BaseSettings):
 
     acme_api_key: str = ""  # empty = the Acme API refuses every request
 
+    # Where the agent finds the Acme API. Empty = this same server, on `port`.
+    acme_base_url: str = ""
+    acme_timeout_s: float = 10.0
+    port: int = 8001
+
     samples_dir: str = str(REPO_ROOT / "samples")
     cors_origins: str = "http://localhost:3001"
 
@@ -48,6 +53,10 @@ class Settings(BaseSettings):
     @property
     def resolved_model(self) -> str:
         return self.llm_model or DEFAULT_MODELS.get(self.llm_provider, "")
+
+    @property
+    def acme_url(self) -> str:
+        return self.acme_base_url or f"http://127.0.0.1:{self.port}"
 
     @property
     def cors_origin_list(self) -> list[str]:

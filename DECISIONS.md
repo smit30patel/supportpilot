@@ -40,3 +40,31 @@ SupportPilot is being built in milestones, each ending with working software and
 **Known limit:** "I want to send my jacket back" misses the article on starting a return, because they share almost no wording. Searching for "how to return an item" finds it. In the next milestone the agent writes its own search queries, which should close this gap.
 
 **Result:** the right article is in the top 4 for 38 of 40 questions. Answers take 1 to 3 seconds and cost about $0.0003 each.
+
+## 3. The agent: tools, guardrails and traces
+**Goal:** go from answering questions to getting things done, without the AI being able to do harm.
+
+**Built:** an agent loop with 5 tools (search help, get an order, list orders, file a return, hand off to a person), a set of guardrails around it, and a trace of every step.
+
+```
+message -> scope check -> [ AI decides -> guardrails -> tool ] x up to 6 -> reply check -> customer
+```
+
+**Key choices:**
+- **The prompt explains the job, and code enforces the rules.** Prompts can be talked around, and code can't. The tests use a scripted AI that deliberately misbehaves, and check that the code stops it.
+- **One chat, one customer.** The first email that matches a real order locks the chat to that customer. Asking about anyone else's order is refused, even with their email address.
+- **Returns are checked twice,** by the agent's guardrail and by Acme's API. A test gives the agent the wrong date, and Acme still refuses.
+- **Code works out whether an item can be returned,** and the AI is told the answer. It never does date math.
+- **A small, separate AI call sorts each message first.** Off-topic and manipulation attempts get a fixed reply. It adds about half a second and $0.00007 per message.
+- **Replies are checked before they are sent.** Every order number, email and tracking number must come from a tool result or the customer. This catches both leaks and made-up details.
+- **The loop is hand-written** rather than using an SDK helper, because every tool call has to pass through the guardrails and into the trace, and because it supports two AI providers.
+- **The agent reaches Acme over HTTP,** with an API key, as it would with a real customer's system.
+
+**Found by testing:**
+- In a warranty chat, the agent told the customer to disregard its own correct order details. It remembered what it had said, but not the tool results behind it. Earlier tool results are now part of its memory.
+- The leak check held back a good reply, because 10 words in a row happened to match the instructions. It now takes 20, which a real leak runs far past.
+- The agent said it had added a request to an open ticket, but the code hadn't saved it. Follow-up requests are now added to the ticket.
+
+**Known limit:** an email address is the only proof of identity, as the spec asks. Someone who knows a customer's email could open a chat as them. A real deployment would use the store's login or a one-time code.
+
+**Result:** 95 tests pass. In 16 trial conversations with the real model, no rule was broken. A message takes about 2 to 5 seconds and costs about $0.001. The next milestone measures this properly.

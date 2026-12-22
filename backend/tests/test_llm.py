@@ -5,7 +5,15 @@ import pytest
 
 from app.config import Settings
 from app.llm.anthropic_client import AnthropicClient
-from app.llm.base import LLMClient, LLMError, LLMRefusal
+from app.llm.base import (
+    ChatMessage,
+    LLMClient,
+    LLMError,
+    LLMRefusal,
+    ToolCall,
+    ToolResult,
+    ToolSpec,
+)
 from app.llm.cost import estimate_cost, log_call, spend_last_24h
 from app.llm.factory import get_llm_client
 from app.llm.fake_client import FakeClient
@@ -127,3 +135,70 @@ def test_log_call_and_daily_spend(db):
 
     assert db.query(LLMCall).count() == 2
     assert spend_last_24h(db) == pytest.approx(0.25)
+
+
+# ---- Tools
+
+TOOL = ToolSpec("get_order", "Get an order", {"type": "object", "properties": {}})
+CONVERSATION = [
+    ChatMessage("user", "hi"),
+    ChatMessage("assistant", "", (ToolCall("t1", "get_order", {"id": 1}),), raw=["raw blocks"]),
+    ChatMessage("user", tool_results=(ToolResult("t1", "{}", is_error=True),)),
+]
+
+
+def test_anthropic_tool_round_trip(monkeypatch):
+    client = AnthropicClient("claude-haiku-5-5", api_key="test")
+    blocks = [
+        SimpleNamespace(type="thinking", thinking="", signature="s"),
+        SimpleNamespace(type="tool_use", id="t2", name="get_order", input={"id": 2}),
+    ]
+    sent = {}
+
+    def fake_create(**kwargs):
+        sent.update(kwargs)
+        usage = SimpleNamespace(input_tokens=1, output_tokens=1)
+        return SimpleNamespace(content=blocks, stop_reason="tool_use", usage=usage)
+
+    monkeypatch.setattr(client._client.messages, "create", fake_create)
+    result = client.chat("sys", CONVERSATION, tools=[TOOL], allow_tools=False)
+
+    assert result.tool_calls == [ToolCall("t2", "get_order", {"id": 2})]
+    assert result.raw is blocks  # thinking blocks included, to be sent back unchanged
+    assert sent["tool_choice"] == {"type": "none"}
+    assert sent["tools"][0]["strict"] is True
+    assert sent["messages"][1] == {"role": "assistant", "content": ["raw blocks"]}
+    assert sent["messages"][2]["content"] == [
+        {"type": "tool_result", "tool_use_id": "t1", "content": "{}", "is_error": True}
+    ]
+
+
+def test_anthropic_unexpected_stop_reason_is_an_error(monkeypatch):
+    client = AnthropicClient("claude-haiku-5-5", api_key="test")
+    reply = _fake_anthropic_response("", "schema_enforcement_failed")
+    monkeypatch.setattr(client._client.messages, "create", lambda **_: reply)
+    with pytest.raises(LLMError, match="schema_enforcement_failed"):
+        client.chat("sys", [ChatMessage("user", "hi")])
+
+
+def test_openai_tool_round_trip(monkeypatch):
+    client = OpenAIClient("gpt-6-luna", api_key="test")
+    wanted = SimpleNamespace(
+        id="t2", function=SimpleNamespace(name="get_order", arguments='{"id": 2}')
+    )
+    message = SimpleNamespace(content=None, refusal=None, tool_calls=[wanted])
+    response = SimpleNamespace(
+        choices=[SimpleNamespace(message=message, finish_reason="tool_calls")], usage=None
+    )
+    sent = {}
+
+    def fake_create(**kwargs):
+        sent.update(kwargs)
+        return response
+
+    monkeypatch.setattr(client._client.chat.completions, "create", fake_create)
+    result = client.chat("sys", CONVERSATION, tools=[TOOL])
+    assert result.tool_calls == [ToolCall("t2", "get_order", {"id": 2})]
+    assert sent["tool_choice"] == "auto"
+    assert sent["messages"][2]["tool_calls"][0]["function"]["arguments"] == '{"id": 1}'
+    assert sent["messages"][3] == {"role": "tool", "tool_call_id": "t1", "content": "{}"}
