@@ -1,0 +1,26 @@
+[
+ {
+  "name": "Maya Chen",
+  "email": "maya.chen@example.com",
+  "order_id": "AOG-10001",
+  "suggested_question": "Where's my order?"
+ },
+ {
+  "name": "Jordan Lee",
+  "email": "jordan.lee@example.com",
+  "order_id": "AOG-10002",
+  "suggested_question": "I want to return my jacket"
+ },
+ {
+  "name": "Priya Nair",
+  "email": "priya.nair@example.com",
+  "order_id": "AOG-10003",
+  "suggested_question": "Can I return a final-sale item?"
+ },
+ {
+  "name": "Sam Ortiz",
+  "email": "sam.ortiz@example.com",
+  "order_id": "AOG-10004",
+  "suggested_question": "What's your warranty?"
+ }
+]

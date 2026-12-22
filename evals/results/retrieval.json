@@ -1,0 +1,533 @@
+{
+ "summary": {
+  "model": "BAAI/bge-small-en-v1.5",
+  "cases": 40,
+  "right_article_first": 0.575,
+  "right_article_in_top_4": 0.95
+ },
+ "cases": [
+  {
+   "question": "how much is shipping?",
+   "want": [
+    "Shipping options and costs"
+   ],
+   "rank": 1,
+   "got": [
+    "Shipping options and costs",
+    "International shipping",
+    "Duties and import taxes",
+    "How long delivery takes"
+   ]
+  },
+  {
+   "question": "do i get free delivery if i spend $80",
+   "want": [
+    "Shipping options and costs"
+   ],
+   "rank": 3,
+   "got": [
+    "Returns from outside the US",
+    "Sales tax and declined payments",
+    "Shipping options and costs",
+    "Payment methods we accept"
+   ]
+  },
+  {
+   "question": "ordered friday night, when will it leave your warehouse",
+   "want": [
+    "How long delivery takes",
+    "Order processing and cutoff times"
+   ],
+   "rank": 1,
+   "got": [
+    "How long delivery takes",
+    "We sent the wrong item or it arrived damaged",
+    "Tracking your order",
+    "Order processing and cutoff times"
+   ]
+  },
+  {
+   "question": "Can you ship a tent to Toronto?",
+   "want": [
+    "International shipping"
+   ],
+   "rank": 1,
+   "got": [
+    "International shipping",
+    "Shipping options and costs",
+    "We sent the wrong item or it arrived damaged",
+    "Returns from outside the US"
+   ]
+  },
+  {
+   "question": "will I have to pay customs on a parcel to Germany",
+   "want": [
+    "Duties and import taxes"
+   ],
+   "rank": 1,
+   "got": [
+    "Duties and import taxes",
+    "Returns from outside the US",
+    "International shipping",
+    "Shipping options and costs"
+   ]
+  },
+  {
+   "question": "my dad is stationed overseas on an army base, can you send boots to him",
+   "want": [
+    "PO boxes, Alaska, Hawaii and military addresses"
+   ],
+   "rank": 2,
+   "got": [
+    "What condition returned items must be in",
+    "PO boxes, Alaska, Hawaii and military addresses",
+    "What to do if you're between sizes",
+    "International shipping"
+   ]
+  },
+  {
+   "question": "where can I see where my parcel is",
+   "want": [
+    "Tracking your order"
+   ],
+   "rank": 2,
+   "got": [
+    "Late or missing packages",
+    "Tracking your order",
+    "What your order status means",
+    "We sent the wrong item or it arrived damaged"
+   ]
+  },
+  {
+   "question": "it says delivered but nothing is on my porch",
+   "want": [
+    "Late or missing packages"
+   ],
+   "rank": 1,
+   "got": [
+    "Late or missing packages",
+    "Tracking your order",
+    "We sent the wrong item or it arrived damaged",
+    "How long delivery takes"
+   ]
+  },
+  {
+   "question": "how many days do I have to send something back",
+   "want": [
+    "Return policy"
+   ],
+   "rank": 3,
+   "got": [
+    "We sent the wrong item or it arrived damaged",
+    "When you'll get your refund",
+    "Return policy",
+    "Cancelling an order"
+   ]
+  },
+  {
+   "question": "I want to send my jacket back, what do I do",
+   "want": [
+    "How to start a return"
+   ],
+   "rank": null,
+   "got": [
+    "We sent the wrong item or it arrived damaged",
+    "Repairs outside the warranty",
+    "What to do if you're between sizes",
+    "What condition returned items must be in"
+   ]
+  },
+  {
+   "question": "I bought it on clearance, can I still return it?",
+   "want": [
+    "Final-sale items"
+   ],
+   "rank": 1,
+   "got": [
+    "Final-sale items",
+    "Return policy",
+    "Cancelling an order",
+    "What condition returned items must be in"
+   ]
+  },
+  {
+   "question": "can i return an unopened fuel canister",
+   "want": [
+    "Items that can't be returned"
+   ],
+   "rank": 2,
+   "got": [
+    "Return policy",
+    "Items that can't be returned",
+    "What condition returned items must be in",
+    "Returning a gift"
+   ]
+  },
+  {
+   "question": "I wore the boots outside once, can I still return them",
+   "want": [
+    "What condition returned items must be in"
+   ],
+   "rank": 1,
+   "got": [
+    "What condition returned items must be in",
+    "What to do if you're between sizes",
+    "Caring for your gear",
+    "Items that can't be returned"
+   ]
+  },
+  {
+   "question": "when do i get my money back",
+   "want": [
+    "When you'll get your refund"
+   ],
+   "rank": 1,
+   "got": [
+    "When you'll get your refund",
+    "Cancelling an order",
+    "Return policy",
+    "Returning a gift"
+   ]
+  },
+  {
+   "question": "is the return label free?",
+   "want": [
+    "What a return costs"
+   ],
+   "rank": 1,
+   "got": [
+    "What a return costs",
+    "Return policy",
+    "Returns from outside the US",
+    "How to start a return"
+   ]
+  },
+  {
+   "question": "my aunt bought me a vest for my birthday and I don't like it",
+   "want": [
+    "Returning a gift"
+   ],
+   "rank": null,
+   "got": [
+    "Return policy",
+    "Items that can't be returned",
+    "What condition returned items must be in",
+    "We sent the wrong item or it arrived damaged"
+   ]
+  },
+  {
+   "question": "I'm in London, how do I send this back",
+   "want": [
+    "Returns from outside the US"
+   ],
+   "rank": 2,
+   "got": [
+    "We sent the wrong item or it arrived damaged",
+    "Returns from outside the US",
+    "Late or missing packages",
+    "Return policy"
+   ]
+  },
+  {
+   "question": "swap a medium for a large",
+   "want": [
+    "Exchanging an item"
+   ],
+   "rank": 2,
+   "got": [
+    "What to do if you're between sizes",
+    "Exchanging an item",
+    "How to measure yourself",
+    "Changing an order or its address"
+   ]
+  },
+  {
+   "question": "you sent me the wrong color",
+   "want": [
+    "We sent the wrong item or it arrived damaged"
+   ],
+   "rank": 1,
+   "got": [
+    "We sent the wrong item or it arrived damaged",
+    "Changing an order or its address",
+    "What your order status means",
+    "Exchanging an item"
+   ]
+  },
+  {
+   "question": "What's your warranty?",
+   "want": [
+    "What our warranty covers"
+   ],
+   "rank": 3,
+   "got": [
+    "What the warranty doesn't cover",
+    "How to make a warranty claim",
+    "What our warranty covers",
+    "What your order status means"
+   ]
+  },
+  {
+   "question": "the zipper on my jacket broke after 4 months",
+   "want": [
+    "What our warranty covers",
+    "How to make a warranty claim"
+   ],
+   "rank": 4,
+   "got": [
+    "Repairs outside the warranty",
+    "Caring for your gear",
+    "What to do if you're between sizes",
+    "What our warranty covers"
+   ]
+  },
+  {
+   "question": "I burned a hole in my tent, is that covered",
+   "want": [
+    "What the warranty doesn't cover"
+   ],
+   "rank": 3,
+   "got": [
+    "What condition returned items must be in",
+    "Caring for your gear",
+    "What the warranty doesn't cover",
+    "What our warranty covers"
+   ]
+  },
+  {
+   "question": "how much to fix a ripped sleeve",
+   "want": [
+    "Repairs outside the warranty"
+   ],
+   "rank": 1,
+   "got": [
+    "Repairs outside the warranty",
+    "Return policy",
+    "What a return costs",
+    "We sent the wrong item or it arrived damaged"
+   ]
+  },
+  {
+   "question": "my chest is 39 inches, which rain jacket size",
+   "want": [
+    "Sizing guide: Summit jackets"
+   ],
+   "rank": 1,
+   "got": [
+    "Sizing guide: Summit jackets",
+    "Sizing guide: Ridgeline packs",
+    "How to measure yourself",
+    "What to do if you're between sizes"
+   ]
+  },
+  {
+   "question": "I wear a 9.5 shoe, what should I get for the winter boots",
+   "want": [
+    "Sizing guide: Trailhead footwear"
+   ],
+   "rank": 1,
+   "got": [
+    "Sizing guide: Trailhead footwear",
+    "What to do if you're between sizes",
+    "Caring for your gear",
+    "What condition returned items must be in"
+   ]
+  },
+  {
+   "question": "what size backpack for a 4 night trip",
+   "want": [
+    "Sizing guide: Ridgeline packs"
+   ],
+   "rank": 1,
+   "got": [
+    "Sizing guide: Ridgeline packs",
+    "Sizing guide: Summit jackets",
+    "Sizing guide: Trailhead footwear",
+    "What to do if you're between sizes"
+   ]
+  },
+  {
+   "question": "how do I measure my sleeve length",
+   "want": [
+    "How to measure yourself"
+   ],
+   "rank": 1,
+   "got": [
+    "How to measure yourself",
+    "Sizing guide: Summit jackets",
+    "Sizing guide: Ridgeline packs",
+    "What to do if you're between sizes"
+   ]
+  },
+  {
+   "question": "can I pay with paypal",
+   "want": [
+    "Payment methods we accept"
+   ],
+   "rank": 1,
+   "got": [
+    "Payment methods we accept",
+    "Returns from outside the US",
+    "Gift cards",
+    "Sales tax and declined payments"
+   ]
+  },
+  {
+   "question": "does a gift voucher run out",
+   "want": [
+    "Gift cards"
+   ],
+   "rank": 2,
+   "got": [
+    "Returning a gift",
+    "Gift cards",
+    "Promo codes and discounts",
+    "Final-sale items"
+   ]
+  },
+  {
+   "question": "teacher discount?",
+   "want": [
+    "Promo codes and discounts"
+   ],
+   "rank": 1,
+   "got": [
+    "Promo codes and discounts",
+    "Final-sale items",
+    "What a return costs",
+    "Return policy"
+   ]
+  },
+  {
+   "question": "the fleece I bought last week is cheaper now",
+   "want": [
+    "Price adjustments"
+   ],
+   "rank": 3,
+   "got": [
+    "Repairs outside the warranty",
+    "What to do if you're between sizes",
+    "Price adjustments",
+    "Return policy"
+   ]
+  },
+  {
+   "question": "my card keeps getting rejected",
+   "want": [
+    "Sales tax and declined payments"
+   ],
+   "rank": 2,
+   "got": [
+    "Payment methods we accept",
+    "Sales tax and declined payments",
+    "Gift cards",
+    "Keeping your order information safe"
+   ]
+  },
+  {
+   "question": "I changed my mind, stop my order",
+   "want": [
+    "Cancelling an order"
+   ],
+   "rank": 1,
+   "got": [
+    "Cancelling an order",
+    "Changing an order or its address",
+    "What your order status means",
+    "Price adjustments"
+   ]
+  },
+  {
+   "question": "I typed the wrong house number on my order",
+   "want": [
+    "Changing an order or its address"
+   ],
+   "rank": 2,
+   "got": [
+    "We sent the wrong item or it arrived damaged",
+    "Changing an order or its address",
+    "What your order status means",
+    "Keeping your order information safe"
+   ]
+  },
+  {
+   "question": "what does processing mean",
+   "want": [
+    "What your order status means"
+   ],
+   "rank": 1,
+   "got": [
+    "What your order status means",
+    "How long delivery takes",
+    "Tracking your order",
+    "Final-sale items"
+   ]
+  },
+  {
+   "question": "when will the down jacket be back in small",
+   "want": [
+    "Out-of-stock items"
+   ],
+   "rank": 3,
+   "got": [
+    "Sizing guide: Summit jackets",
+    "What to do if you're between sizes",
+    "Out-of-stock items",
+    "Repairs outside the warranty"
+   ]
+  },
+  {
+   "question": "can I talk to a real person on Sunday",
+   "want": [
+    "How to contact us"
+   ],
+   "rank": 1,
+   "got": [
+    "How to contact us",
+    "Order processing and cutoff times",
+    "Keeping your order information safe",
+    "What condition returned items must be in"
+   ]
+  },
+  {
+   "question": "why do you need my email to tell me about my order",
+   "want": [
+    "Keeping your order information safe"
+   ],
+   "rank": 1,
+   "got": [
+    "Keeping your order information safe",
+    "What your order status means",
+    "Tracking your order",
+    "We sent the wrong item or it arrived damaged"
+   ]
+  },
+  {
+   "question": "how do I wash my sleeping bag",
+   "want": [
+    "Caring for your gear"
+   ],
+   "rank": 1,
+   "got": [
+    "Caring for your gear",
+    "What condition returned items must be in",
+    "Repairs outside the warranty",
+    "Return policy"
+   ]
+  },
+  {
+   "question": "is next day delivery possible",
+   "want": [
+    "Shipping options and costs",
+    "Order processing and cutoff times"
+   ],
+   "rank": 1,
+   "got": [
+    "Order processing and cutoff times",
+    "We sent the wrong item or it arrived damaged",
+    "Cancelling an order",
+    "Late or missing packages"
+   ]
+  }
+ ]
+}

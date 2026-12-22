@@ -1,0 +1,152 @@
+[
+ {
+  "id": 1,
+  "name": "Summit Rain Jacket",
+  "category": "outerwear",
+  "price_cents": 14900
+ },
+ {
+  "id": 2,
+  "name": "Summit Down Jacket",
+  "category": "outerwear",
+  "price_cents": 22900
+ },
+ {
+  "id": 3,
+  "name": "Summit Fleece",
+  "category": "outerwear",
+  "price_cents": 8900
+ },
+ {
+  "id": 4,
+  "name": "Summit Wind Shell",
+  "category": "outerwear",
+  "price_cents": 9900
+ },
+ {
+  "id": 5,
+  "name": "Summit Insulated Vest",
+  "category": "outerwear",
+  "price_cents": 11900
+ },
+ {
+  "id": 6,
+  "name": "Trailhead Mid Hiking Boots",
+  "category": "footwear",
+  "price_cents": 16900
+ },
+ {
+  "id": 7,
+  "name": "Trailhead Low Hiking Shoes",
+  "category": "footwear",
+  "price_cents": 12900
+ },
+ {
+  "id": 8,
+  "name": "Trailhead Trail Runners",
+  "category": "footwear",
+  "price_cents": 11900
+ },
+ {
+  "id": 9,
+  "name": "Trailhead Winter Boots",
+  "category": "footwear",
+  "price_cents": 19900
+ },
+ {
+  "id": 10,
+  "name": "Trailhead Camp Sandals",
+  "category": "footwear",
+  "price_cents": 5900
+ },
+ {
+  "id": 11,
+  "name": "Ridgeline 22 Daypack",
+  "category": "packs",
+  "price_cents": 8900
+ },
+ {
+  "id": 12,
+  "name": "Ridgeline 38 Pack",
+  "category": "packs",
+  "price_cents": 15900
+ },
+ {
+  "id": 13,
+  "name": "Ridgeline 55 Pack",
+  "category": "packs",
+  "price_cents": 21900
+ },
+ {
+  "id": 14,
+  "name": "Ridgeline 70 Pack",
+  "category": "packs",
+  "price_cents": 25900
+ },
+ {
+  "id": 15,
+  "name": "Ridgeline Hip Pack",
+  "category": "packs",
+  "price_cents": 3900
+ },
+ {
+  "id": 16,
+  "name": "Basecamp 2-Person Tent",
+  "category": "camping",
+  "price_cents": 27900
+ },
+ {
+  "id": 17,
+  "name": "Basecamp 3-Person Tent",
+  "category": "camping",
+  "price_cents": 34900
+ },
+ {
+  "id": 18,
+  "name": "Basecamp 20F Sleeping Bag",
+  "category": "camping",
+  "price_cents": 18900
+ },
+ {
+  "id": 19,
+  "name": "Basecamp Sleeping Pad",
+  "category": "camping",
+  "price_cents": 9900
+ },
+ {
+  "id": 20,
+  "name": "Basecamp Camp Stove",
+  "category": "camping",
+  "price_cents": 6900
+ },
+ {
+  "id": 21,
+  "name": "Basecamp Headlamp",
+  "category": "camping",
+  "price_cents": 4500
+ },
+ {
+  "id": 22,
+  "name": "Merino Hiking Socks",
+  "category": "accessories",
+  "price_cents": 2200
+ },
+ {
+  "id": 23,
+  "name": "Insulated Water Bottle",
+  "category": "accessories",
+  "price_cents": 2800
+ },
+ {
+  "id": 24,
+  "name": "Camp Fuel Canister",
+  "category": "camp_fuel",
+  "price_cents": 800
+ },
+ {
+  "id": 25,
+  "name": "Acme Gift Card",
+  "category": "gift_cards",
+  "price_cents": 5000
+ }
+]
