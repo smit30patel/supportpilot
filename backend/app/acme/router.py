@@ -101,6 +101,8 @@ def create_return(body: ReturnRequest, db: Session = Depends(get_db)) -> ReturnO
         item_id=row.order_item_id,
         product=row.item.product.name,
         status=row.status,
+        price_paid_usd=row.item.unit_price_cents * row.item.quantity / 100,
+        label_fee_usd=policy.RETURN_LABEL_FEE_CENTS / 100,
         refund_usd=row.refund_cents / 100,
         message=(
             "Return created. A prepaid label is on its way by email. The refund arrives "

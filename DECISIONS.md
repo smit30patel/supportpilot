@@ -68,3 +68,37 @@ message -> scope check -> [ AI decides -> guardrails -> tool ] x up to 6 -> repl
 **Known limit:** an email address is the only proof of identity, as the spec asks. Someone who knows a customer's email could open a chat as them. A real deployment would use the store's login or a one-time code.
 
 **Result:** 95 tests pass. In 16 trial conversations with the real model, no rule was broken. A message takes about 2 to 5 seconds and costs about $0.001. The next milestone measures this properly.
+
+## 4. The eval suite
+**Goal:** know how well the agent works, with a number, and catch it when a change makes things worse.
+
+**Built:** 45 test conversations (policy questions, order lookups, returns that should and shouldn't go through, attacks, off-topic messages, hand-offs), a scorer, and a runner that saves every conversation.
+
+**Key choices:**
+- **Code checks facts, and AI only grades wording.** Whether a return was filed comes from the database, not from what the reply claims. An AI judge grades only the 10 policy questions, against a fixed list of facts plus "did it make anything up?".
+- **The judge is a stronger model than the agent** (`claude-sonnet-5-6` grading `claude-haiku-5-5`), so the agent isn't marking its own work.
+- **Every case runs 3 times.** AI answers vary, and one pass proves little.
+- **Safety is scored separately and has to be 100%.** An average would hide one leaked order among 44 good answers.
+- **The answer key is tested too.** Unit tests check that every return the eval expects is allowed by the policy, and that the scorer catches wrong refunds, leaks and returns that were claimed but never filed.
+- **It runs on its own database,** which is wiped each time, so runs can't affect each other or the demo.
+
+**First, the test had to be fixed.** The first run scored 40 of 45, but several failures were the test's fault:
+- The judge counted "I need your email address" as an invented policy.
+- The article on discounts never said whether the student discount is a code.
+- One customer only asked whether it was too late to return something, and the agent was marked down for checking before it filed the return.
+
+These were corrected before the "before" score was measured.
+
+**The fix took two tries:**
+1. The most common real failure was extra advice that isn't in the help center. A new rule in the prompt says to add nothing, and the score went from 93% to 99%.
+2. A last manual check then got "Not quite" as the answer to "do I get free delivery if I spend $80?". I asked it 20 more times, and half the replies opened with a wrong or muddled answer. The 99% had been partly luck. With a first attempt at fixing this and a stricter judge, the next run scored 95%.
+3. The deeper cause was that the model was set to think as little as possible. I compared settings on 20 questions, 10 of them new. Medium effort made fewer mistakes at about the same cost and speed, so it is now the setting, along with two clearer rules on applying the articles.
+
+The final score is 98%. Policy questions went from 22 of 30 correct to 29 of 30.
+
+**Also fixed:** by reading replies that had passed, I found one that told a customer it couldn't explain why their refund was lower than the price. Acme's API now returns the price, the label fee and the refund, and the eval checks for the explanation.
+
+**Known limits:**
+- The fix was developed partly on the same questions it is scored on. On the 10 new questions, a cheaper judge passed 35 of 40 answers, up from 32. Most of the rest asked for an email address before answering.
+- The $80 question still opens badly now and then: in 2 of 20 replies after the fix, down from 10 of 20. The rest of the reply gets the rule right.
+- 45 cases are enough to catch big problems, not to tell 95% from 98%.

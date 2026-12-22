@@ -125,7 +125,8 @@ class AnthropicClient:
                 for t in tools
             ]
             extra["tool_choice"] = {"type": "auto" if allow_tools else "none"}
-        return self._call(system, messages, max_tokens, {"effort": "low"}, extra)
+        # "low" made more reasoning slips in the evals, at the same cost and speed.
+        return self._call(system, messages, max_tokens, {"effort": "medium"}, extra)
 
     def complete(self, system: str, prompt: str, max_tokens: int = 4096) -> LLMResult:
         return self.chat(system, [ChatMessage("user", prompt)], max_tokens)

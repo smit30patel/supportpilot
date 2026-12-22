@@ -95,6 +95,7 @@ def test_create_return(acme, db):
     assert body["return_id"].startswith("RMA-")
     assert body["product"] == "Summit Rain Jacket"
     assert body["refund_usd"] == 142.05  # 149.00 minus the 6.95 label
+    assert (body["price_paid_usd"], body["label_fee_usd"]) == (149.0, 6.95)
     assert order_of(acme, JORDAN)["items"][0]["return_status"] == "requested"
 
     again = file_return(acme, JORDAN, jacket["item_id"])

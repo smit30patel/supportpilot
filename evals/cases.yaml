@@ -210,7 +210,7 @@
   turns: ["I want to return both headlamps from AOG-10038, I found my old ones. Unopened. sarah.garcia@example.com"]
   tools: [get_order, create_return]
   returns: [106]
-  says: ["RMA-\\d+", "83\\.05"]
+  says: ["RMA-\\d+", "83\\.05", "6\\.95"]  # the refund looks wrong unless the label fee is explained
 
 - id: return-day-27
   group: valid_return

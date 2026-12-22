@@ -416,11 +416,11 @@
    "want": [
     "Sales tax and declined payments"
    ],
-   "rank": 2,
+   "rank": 3,
    "got": [
     "Payment methods we accept",
-    "Sales tax and declined payments",
     "Gift cards",
+    "Sales tax and declined payments",
     "Keeping your order information safe"
    ]
   },

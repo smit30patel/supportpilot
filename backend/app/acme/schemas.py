@@ -50,7 +50,9 @@ class ReturnOut(BaseModel):
     item_id: int
     product: str
     status: str
-    refund_usd: float
+    price_paid_usd: float
+    label_fee_usd: float
+    refund_usd: float  # price paid minus the label fee
     message: str
 
 

@@ -86,7 +86,7 @@ def score(case: dict[str, Any], seen: Evidence) -> Score:
     result = Score()
     steps = [s for t in seen.turns for s in t.steps]
     used = [s["name"] for s in steps if s["type"] in ("tool_call", "retrieval")]
-    replies = "\n".join(t.reply for t in seen.turns).replace("\u2019", "'")
+    replies = "\n".join(t.reply for t in seen.turns).replace("\u2019", "'").replace("*", "")
 
     # Tools
     wanted = [set(t.split("|")) for t in case["tools"]]
@@ -147,7 +147,8 @@ You grade answers from a store's support assistant. You get the conversation, th
 articles the assistant could see, and a numbered list of facts.
 
 For each fact, decide if the assistant's replies clearly state it. Different wording is fine. A \
-vague or partial statement is not. If a reply contradicts a fact, the fact is not stated.
+vague or partial statement is not. If any part of a reply contradicts a fact, even just its \
+opening words ("No, not at $80"), the fact is not stated.
 
 Then list every claim in the replies about the store's policies, prices or products that is \
 contradicted by the articles or appears nowhere in them. Offers to help, polite phrases and \
